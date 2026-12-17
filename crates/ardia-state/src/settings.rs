@@ -1277,7 +1277,7 @@ mod tests {
         assert!(!meta.inferred.contains(&"appearance".to_owned()));
         let synced = settings.apply(
             &mut meta,
-            &SettingsPatch::new().set("autoHideTabs", true),
+            &SettingsPatch::new().set("autoHideTabs", false),
             true,
             false,
         );
