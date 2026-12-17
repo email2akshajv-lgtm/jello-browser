@@ -11,19 +11,19 @@
 
 [Setup]
 AppId={{47A92F18-32B0-4548-A1EF-72C217FE1836}
-AppName=Ardia
+AppName=JELLO Browser
 AppVersion={#Version}
-AppVerName=Ardia {#Version}
-AppPublisher=Ardia
-AppPublisherURL=https://ardia.dev
-AppSupportURL=https://github.com/ardia-browser/ardia/issues
-DefaultDirName={localappdata}\Programs\Ardia
+AppVerName=JELLO Browser {#Version}
+AppPublisher=JELLO
+AppPublisherURL=https://github.com/email2akshajv-lgtm/jello-browser
+AppSupportURL=https://github.com/email2akshajv-lgtm/jello-browser/issues
+DefaultDirName={localappdata}\Programs\JELLO Browser
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
 PrivilegesRequired=lowest
 OutputDir={#Out}
-OutputBaseFilename=Ardia-Setup-{#Cpu}
+OutputBaseFilename=JELLO-Browser-Setup-{#Cpu}
 Compression={#CompressionLevel}
 #ifndef NoLzmaThreads
 LZMANumBlockThreads=8
