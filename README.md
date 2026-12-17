@@ -1,6 +1,6 @@
 # JELLO Browser
 
-<img src="jello-icon.png" width="160" alt="JELLO">
+<img src="jello-icon-cartoon.png" width="160" alt="JELLO">
 
 A fork of [Ardia](https://github.com/ardia-browser/ardia) (GPL-3.0), rebranded and customized by JELLO. Full Chromium: Chrome Web Store extensions, sidebar tabs, uBlock Origin built in.
 
