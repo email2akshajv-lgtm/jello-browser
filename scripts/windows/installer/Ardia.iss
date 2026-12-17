@@ -34,7 +34,7 @@ ArchitecturesAllowed={#Allowed}
 ArchitecturesInstallIn64BitMode={#Allowed}
 SetupIconFile={#Icon}
 UninstallDisplayIcon={app}\Ardia.ico
-UninstallDisplayName=Ardia
+UninstallDisplayName=JELLO Browser
 WizardStyle=modern
 CloseApplications=yes
 RestartApplications=no
@@ -96,11 +96,11 @@ Root: HKCU; Subkey: "Software\Classes\.xht\OpenWithProgids"; ValueType: string; 
 Root: HKCU; Subkey: "Software\Classes\.xhtml\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
 
 [Icons]
-Name: "{autoprograms}\Ardia"; Filename: "{app}\Ardia.exe"; IconFilename: "{app}\Ardia.ico"; AppUserModelID: "Ardia.Browser"
-Name: "{autodesktop}\Ardia"; Filename: "{app}\Ardia.exe"; IconFilename: "{app}\Ardia.ico"; AppUserModelID: "Ardia.Browser"; Tasks: desktopicon
+Name: "{autoprograms}\JELLO Browser"; Filename: "{app}\Ardia.exe"; IconFilename: "{app}\Ardia.ico"; AppUserModelID: "Ardia.Browser"
+Name: "{autodesktop}\JELLO Browser"; Filename: "{app}\Ardia.exe"; IconFilename: "{app}\Ardia.ico"; AppUserModelID: "Ardia.Browser"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Ardia.exe"; Description: "Open Ardia"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Ardia.exe"; Description: "Open JELLO Browser"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\Ardia.exe"; Flags: nowait skipifnotsilent; Check: RelaunchAsked
 
 [Code]
