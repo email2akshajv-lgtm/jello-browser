@@ -384,7 +384,7 @@ settings! {
     show_selection_search: "showSelectionSearch" => bool = true, any, true;
     tab_layout: "tabLayout" => TabLayout = TabLayout::Sidebar, any, true;
     sidebar_side: "sidebarSide" => SidebarSide = SidebarSide::Left, any, true;
-    auto_hide_tabs: "autoHideTabs" => bool = false, any, true;
+    auto_hide_tabs: "autoHideTabs" => bool = true, any, true;
     hide_toolbar_while_scrolling: "hideToolbarWhileScrolling" => bool = false, any, true;
     new_tab_position: "newTabPosition" => NewTabPosition = NewTabPosition::Bottom, any, true;
     new_tab_button_position: "newTabButtonPosition" => Placement = Placement::Bottom, any, true;
@@ -474,7 +474,7 @@ settings! {
     bookmarks_bar: "bookmarksBar" => BookmarksBar = BookmarksBar::Never, any, true;
     bookmarks_import_dismissed: "bookmarksImportDismissed" => bool = false, any, false;
     copy_url_hints_shown: "copyUrlHintsShown" => u32 = 0, any, false;
-    appearance: "appearance" => Appearance = Appearance::Auto, any, true;
+    appearance: "appearance" => Appearance = Appearance::Dark, any, true;
     adaptive_dark_mode: "adaptiveDarkMode" => bool = false, any, true;
     adaptive_dark_mode_sites: "adaptiveDarkModeSites" => IndexMap<String, bool> = IndexMap::new(), any, true;
     page_scroll_bars: "pageScrollBars" => PageScrollBars = PageScrollBars::System, any, true;
