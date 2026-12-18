@@ -454,14 +454,14 @@ settings! {
     glass_tint_amount: "glassTintAmount" => f64 = 0.8, fraction, true;
     app_icon_tint_with_theme: "appIconTintWithTheme" => bool = true, any, false;
     fade_unloaded_tabs: "fadeUnloadedTabs" => bool = false, any, true;
-    strike_sleeping_tabs: "strikeSleepingTabs" => bool = false, any, true;
+    strike_sleeping_tabs: "strikeSleepingTabs" => bool = true, any, true;
     warn_before_closing_tab_group: "warnBeforeClosingTabGroup" => bool = true, any, true;
     battery_saver_when: "batterySaverWhen" => BatterySaverWhen = BatterySaverWhen::LowBattery, any, false;
     unload_profiles_after: "unloadProfilesAfter" => UnloadProfilesAfter = UnloadProfilesAfter::FifteenMinutes, any, false;
     memory_saver: "memorySaver" => bool = true, any, false;
     busy_tab_warnings: "busyTabWarnings" => bool = true, any, false;
-    memory_saver_mode: "memorySaverMode" => MemorySaverMode = MemorySaverMode::Balanced, any, false;
-    sleep_unused_tabs_after: "sleepUnusedTabsAfter" => SleepUnusedTabsAfter = SleepUnusedTabsAfter::FourHours, any, false;
+    memory_saver_mode: "memorySaverMode" => MemorySaverMode = MemorySaverMode::Maximum, any, false;
+    sleep_unused_tabs_after: "sleepUnusedTabsAfter" => SleepUnusedTabsAfter = SleepUnusedTabsAfter::OneHour, any, false;
     load_profiles_when_opened: "loadProfilesWhenOpened" => bool = true, any, false;
     keep_active_sites: "keepActiveSites" => Vec<String> = Vec::new(), any, true;
     extension_side_panel_width: "extensionSidePanelWidth" => f64 = 360.0, positive, false;
