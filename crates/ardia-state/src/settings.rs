@@ -86,7 +86,7 @@ impl SleepUnusedTabsAfter {
         match self {
             SleepUnusedTabsAfter::Never => None,
             SleepUnusedTabsAfter::OneHour => Some(1),
-            SleepUnusedTabsAfter::FourHours => Some(4),
+            SleepUnusedTabsAfter::OneHour => Some(4),
             SleepUnusedTabsAfter::TwelveHours => Some(12),
             SleepUnusedTabsAfter::OneDay => Some(24),
         }
@@ -374,6 +374,7 @@ settings! {
     restore_session: "restoreSession" => bool = true, any, false;
     restore_tabs_unloaded: "restoreTabsUnloaded" => bool = false, any, false;
     separate_download_folders: "separateDownloadFolders" => bool = false, any, false;
+    browser_name: "browserName" => String = "JELLO".to_owned(), any, true;
     search_engine: "searchEngine" => String = "google".to_owned(), any, true;
     custom_search_url: "customSearchUrl" => String = String::new(), any, true;
     custom_search_engines: "customSearchEngines" => Vec<CustomSearchEngine> = Vec::new(), any, true;

@@ -662,7 +662,7 @@ impl UiHost for AppCoordinator {
 
     fn app_icon_count(&self) -> usize {
         crate::app_icon_choice::warm_previews();
-        crate::app_icon_choice::VARIANTS.len()
+        crate::app_icon_choice::choices().len()
     }
 
     fn app_icons(&self) -> Vec<ardia_ui::AppIconChoice> {
@@ -677,6 +677,13 @@ impl UiHost for AppCoordinator {
         crate::app_icon_choice::set(&id, true);
         self.apply_app_icon();
         self.signal.emit(ardia_ui::host_data::HostTopics::SYNC);
+    }
+
+    fn set_custom_app_icon(&self, path: String) {
+        if crate::app_icon_choice::set_custom_image(std::path::Path::new(&path)) {
+            self.apply_app_icon();
+            self.signal.emit(ardia_ui::host_data::HostTopics::SYNC);
+        }
     }
 
     fn app_icon_note(&self) -> Option<&'static str> {

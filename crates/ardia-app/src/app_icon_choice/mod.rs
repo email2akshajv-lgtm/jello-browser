@@ -29,6 +29,7 @@ use crate::app_icon_theme::{
 };
 
 pub const DEFAULTS_KEY: &str = "ACAppIcon";
+pub const CUSTOM_ID: &str = "custom";
 
 pub const PREVIEW_PIXELS: isize = 112;
 
@@ -143,7 +144,7 @@ pub static VARIANTS: [Variant; 14] = [
 ];
 
 pub(crate) fn choices() -> Vec<ardia_ui::AppIconChoice> {
-    VARIANTS
+    let mut choices: Vec<ardia_ui::AppIconChoice> = VARIANTS
         .iter()
         .map(|variant| ardia_ui::AppIconChoice {
             id: variant.id.to_owned(),
@@ -151,13 +152,36 @@ pub(crate) fn choices() -> Vec<ardia_ui::AppIconChoice> {
             flat: variant.flat,
             preview: preview(variant.id),
         })
-        .collect()
+        .collect();
+    if platform::custom_bytes().is_some() {
+        choices.push(ardia_ui::AppIconChoice {
+            id: CUSTOM_ID.to_owned(),
+            name: "Custom".to_owned(),
+            flat: false,
+            preview: preview(CUSTOM_ID),
+        });
+    }
+    choices
+}
+
+pub fn set_custom_image(path: &std::path::Path) -> bool {
+    if !platform::store_custom_image(path) {
+        return false;
+    }
+    if let Ok(mut cache) = previews().lock() {
+        cache.retain(|(id, _), _| *id != CUSTOM_ID);
+    }
+    set(CUSTOM_ID, true);
+    true
 }
 
 pub fn checked(saved: Option<&str>) -> &'static str {
-    saved
-        .and_then(|id| VARIANTS.iter().find(|variant| variant.id == id))
-        .map_or("default", |variant| variant.id)
+    match saved {
+        Some(CUSTOM_ID) => CUSTOM_ID,
+        saved => saved
+            .and_then(|id| VARIANTS.iter().find(|variant| variant.id == id))
+            .map_or("default", |variant| variant.id),
+    }
 }
 
 type PreviewKey = (&'static str, u64);
@@ -192,7 +216,13 @@ pub const TASKBAR_ICON_SIDES: [u32; 7] = [16, 20, 24, 32, 48, 64, 256];
 pub fn taskbar_ico(id: &str) -> Option<Vec<u8>> {
     use image::codecs::ico::{IcoEncoder, IcoFrame};
 
-    let artwork = VARIANTS.iter().find(|variant| variant.id == id)?.artwork?;
+    let custom;
+    let artwork: &[u8] = if id == CUSTOM_ID {
+        custom = platform::custom_bytes()?;
+        &custom
+    } else {
+        VARIANTS.iter().find(|variant| variant.id == id)?.artwork?
+    };
     let source = image::load_from_memory_with_format(artwork, image::ImageFormat::Png)
         .ok()?
         .to_rgba8();
@@ -210,6 +240,15 @@ pub fn taskbar_ico(id: &str) -> Option<Vec<u8>> {
 }
 
 pub fn preview(id: &str) -> Option<Arc<gpui::Image>> {
+    if id == CUSTOM_ID {
+        let bytes = platform::custom_bytes()?;
+        let side = PREVIEW_PIXELS as u32;
+        let bytes = downscale_png(&bytes, side).unwrap_or(bytes);
+        return Some(Arc::new(gpui::Image::from_bytes(
+            gpui::ImageFormat::Png,
+            bytes,
+        )));
+    }
     let variant = VARIANTS.iter().find(|variant| variant.id == id)?;
     let key = (
         variant.id,
@@ -283,7 +322,18 @@ fn unpack_current(packed: u64) -> (u32, u32) {
 }
 
 fn index_of(id: &str) -> Option<usize> {
+    if id == CUSTOM_ID {
+        return Some(VARIANTS.len());
+    }
     VARIANTS.iter().position(|variant| variant.id == id)
+}
+
+pub fn id_at(index: usize) -> &'static str {
+    if index == VARIANTS.len() {
+        CUSTOM_ID
+    } else {
+        VARIANTS[index].id
+    }
 }
 
 fn invalidate_state(state: &AtomicU64) {
@@ -317,7 +367,7 @@ fn load_current_index() -> usize {
     loop {
         let observed = CURRENT_STATE.load(Ordering::Acquire);
         let (epoch, slot) = unpack_current(observed);
-        if (slot as usize) < VARIANTS.len() {
+        if (slot as usize) <= VARIANTS.len() {
             return slot as usize;
         }
         let id = checked(platform::saved().as_deref());
@@ -340,7 +390,7 @@ pub fn set(id: &str, apply: bool) {
     let Some(idx) = index_of(id) else {
         return;
     };
-    let canonical = VARIANTS[idx].id;
+    let canonical = id_at(idx);
     if !platform::save(canonical) {
         return;
     }

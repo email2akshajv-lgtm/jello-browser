@@ -370,7 +370,9 @@ pub fn version_title(view: &SettingsWindowView) -> SharedString {
             .map(|about| about.app_version)
             .unwrap_or_default(),
     };
-    SharedString::from(format!("{APP} {version}"))
+    let name = view.state.settings.browser_name.trim();
+    let name = if name.is_empty() { APP } else { name };
+    SharedString::from(format!("{name} {version}"))
 }
 
 pub fn auto_update(view: &SettingsWindowView) -> AnyElement {

@@ -548,8 +548,8 @@ pub fn description(view: &SettingsWindowView, row: &Row) -> Option<SharedString>
         {
             Some("Genius opens new tabs next to the current one until you choose here.".to_owned())
         }
-        "tabs.openLinksInLittleArdia" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
-        "tabs.openLinksInLittleArdia" => Some(if settings.open_links_in_little_ardia {
+        "tabs.openLinksInLittleJELLO" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
+        "tabs.openLinksInLittleJELLO" => Some(if settings.open_links_in_little_ardia {
             "A link from Discord, Slack or Mail opens in Little JELLO, a small window of its own. ⌘O moves it into JELLO; closing it throws it away.".to_owned()
         } else {
             "A link from Discord, Slack or Mail opens as a new tab in the JELLO window you used last.".to_owned()
@@ -2613,6 +2613,45 @@ fn app_icon_picker(view: &SettingsWindowView, row: &'static Row) -> AnyElement {
                     ),
             )
         }));
+    let grid = grid.child(
+        crate::primitives::controls::PushButton::choice(
+            SharedString::from("app-icon:custom-pick"),
+            SharedString::from("Custom image"),
+            false,
+        )
+        .debug_selector(|| "app-icon:custom-pick".to_owned())
+        .w(px(APP_ICON_COLUMN))
+        .flex()
+        .flex_col()
+        .items_center()
+        .gap(px(space::M))
+        .tooltip(crate::primitives::controls::tooltip(
+            SharedString::from("Choose a PNG or JPG"),
+            &p,
+        ))
+        .on_click(view.emit.click(Msg::Command(SharedString::from(
+            "settings:appIcon:custom-pick",
+        ))))
+        .child(
+            div()
+                .size(px(APP_ICON_CARD))
+                .rounded(px(radius::sheet()))
+                .flex()
+                .items_center()
+                .justify_center()
+                .border(px(1.))
+                .border_color(p.group_stroke)
+                .hover(move |style| style.bg(hover_fill))
+                .child(icon(Icon::Plus, 24., p.text_secondary)),
+        )
+        .child(
+            div()
+                .text_size(px(crate::primitives::tokens::type_size::small()))
+                .text_color(p.text_secondary)
+                .truncate()
+                .child("Custom…"),
+        ),
+    );
     let picker = div()
         .flex()
         .flex_col()
@@ -2756,6 +2795,14 @@ fn custom_control(view: &SettingsWindowView, row: &'static Row, which: Custom) -
                 Msg::Command(SharedString::from(format!("{command}:{on}")))
             })
         }
+        Custom::BrowserName => crate::primitives::controls::text_field(
+            &view.browser_name,
+            &view.look.p,
+            false,
+        )
+        .debug_selector(|| "browser-name".into())
+        .w(px(220.))
+        .into_any_element(),
         Custom::NewTabUrl => {
             let invalid = invalid_tab_address(&view.new_tab_typed);
             crate::primitives::controls::text_field(&view.new_tab_url, &view.look.p, invalid)
@@ -2895,7 +2942,7 @@ fn custom_control(view: &SettingsWindowView, row: &'static Row, which: Custom) -
                 ))))
                 .into_any_element()
         }
-        Custom::LinksInLittleJELLO => setting_toggle(view, "openLinksInLittleArdia"),
+        Custom::LinksInLittleJELLO => setting_toggle(view, "openLinksInLittleJELLO"),
         Custom::PeekOtherSites => {
             let current = if settings.peek_links_to_other_sites {
                 "peek"

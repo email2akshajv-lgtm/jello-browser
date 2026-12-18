@@ -14,6 +14,8 @@ fn variants_match_the_old_list_and_unknown_ids_fall_back() {
     assert_eq!(checked(Some("plum")), "plum");
     assert_eq!(checked(Some("nope")), "default");
     assert_eq!(checked(None), "default");
+    assert_eq!(checked(Some(CUSTOM_ID)), CUSTOM_ID);
+    assert_eq!(id_at(index_of(CUSTOM_ID).unwrap()), CUSTOM_ID);
 }
 
 #[test]

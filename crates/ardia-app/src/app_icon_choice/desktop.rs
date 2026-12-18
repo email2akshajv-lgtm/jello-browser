@@ -17,6 +17,8 @@ pub fn current() -> &'static str {
 }
 
 pub const CHOICE_FILE: &str = "app-icon.json";
+pub const CUSTOM_FILE: &str = "custom-app-icon.png";
+const MAX_CUSTOM_BYTES: usize = 8 * 1024 * 1024;
 const MAX_CHOICE_BYTES: usize = 1024;
 const WINDOW_ICON_PIXELS: u32 = 128;
 const REFUSED_NOTE: &str = "Ardia can't change its window icon on this desktop yet.";
@@ -217,8 +219,67 @@ pub fn forget() {
     });
 }
 
+pub fn custom_bytes() -> Option<Vec<u8>> {
+    let dir = STORE.with(|store| store.dir.clone())?;
+    dir.read(CUSTOM_FILE, MAX_CUSTOM_BYTES).ok()?
+}
+
+pub fn store_custom_image(path: &std::path::Path) -> bool {
+    let Ok(bytes) = std::fs::read(path) else {
+        return false;
+    };
+    if bytes.len() > MAX_CUSTOM_BYTES {
+        return false;
+    }
+    let Ok(decoded) = image::load_from_memory(&bytes) else {
+        return false;
+    };
+    let side = decoded.width().min(decoded.height());
+    if side == 0 {
+        return false;
+    }
+    let x = (decoded.width() - side) / 2;
+    let y = (decoded.height() - side) / 2;
+    let square = decoded.crop_imm(x, y, side, side).resize_exact(
+        512,
+        512,
+        image::imageops::FilterType::Lanczos3,
+    );
+    let mut png = Vec::new();
+    if square
+        .write_to(
+            &mut std::io::Cursor::new(&mut png),
+            image::ImageFormat::Png,
+        )
+        .is_err()
+    {
+        return false;
+    }
+    let Some(dir) = STORE.with(|store| store.dir.clone()) else {
+        return false;
+    };
+    if dir.write_atomic(CUSTOM_FILE, &png).is_err() {
+        return false;
+    }
+    held(&PREPARED)
+        .get_or_insert_with(HashMap::new)
+        .remove(super::CUSTOM_ID);
+    STORE.with(|store| {
+        if store.applied == Some(super::CUSTOM_ID) {
+            store.applied = None;
+        }
+    });
+    true
+}
+
 pub fn window_icon(id: &str) -> Option<Arc<image::RgbaImage>> {
-    let artwork = VARIANTS.iter().find(|variant| variant.id == id)?.artwork?;
+    let custom;
+    let artwork: &[u8] = if id == super::CUSTOM_ID {
+        custom = custom_bytes()?;
+        &custom
+    } else {
+        VARIANTS.iter().find(|variant| variant.id == id)?.artwork?
+    };
     let decoded = image::load_from_memory_with_format(artwork, image::ImageFormat::Png).ok()?;
     Some(Arc::new(super::shrink_premultiplied(
         &decoded.to_rgba8(),

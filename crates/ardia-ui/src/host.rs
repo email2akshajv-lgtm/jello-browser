@@ -1269,6 +1269,10 @@ pub trait UiHost: Send + Sync + 'static {
         let _ = id;
     }
 
+    fn set_custom_app_icon(&self, path: String) {
+        let _ = path;
+    }
+
     fn app_icon_note(&self) -> Option<&'static str> {
         None
     }

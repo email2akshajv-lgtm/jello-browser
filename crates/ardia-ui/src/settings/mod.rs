@@ -233,6 +233,7 @@ pub struct SettingsWindowView {
     pub(crate) container_name: Entity<TextInput>,
     pub(crate) container_sheet: Option<containers::ContainerSheet>,
     pub(crate) people: Entity<crate::profiles::layer::PeopleLayer>,
+    pub(crate) browser_name: Entity<TextInput>,
     pub(crate) new_tab_url: Entity<TextInput>,
     pub(crate) new_tab_typed: String,
     new_tab_saved: Option<String>,
@@ -290,6 +291,14 @@ impl SettingsWindowView {
                 .tab_to_next()
                 .labelled("Close unused tabs after")
         });
+        let browser_name = cx.new(|cx| {
+            TextInput::new("JELLO", cx)
+                .tab_to_next()
+                .labelled("Browser name")
+        });
+        browser_name.update(cx, |input, cx| {
+            input.set_text(state.settings.browser_name.clone(), false, cx)
+        });
         let new_tab_url = cx.new(|cx| {
             TextInput::new("example.com", cx)
                 .tab_to_next()
@@ -307,6 +316,7 @@ impl SettingsWindowView {
         shortcut_search.update(cx, |input, cx| input.set_style(style, cx));
         profile_name.update(cx, |input, cx| input.set_style(style, cx));
         sheet_amount.update(cx, |input, cx| input.set_style(style, cx));
+        browser_name.update(cx, |input, cx| input.set_style(style, cx));
         new_tab_url.update(cx, |input, cx| input.set_style(style, cx));
         rename_input.update(cx, |input, cx| input.set_style(style, cx));
         container_name.update(cx, |input, cx| input.set_style(style, cx));
@@ -321,6 +331,7 @@ impl SettingsWindowView {
         });
         let profile_name_focus = profile_name.read(cx).focus_handle(cx);
         let new_tab_focus = new_tab_url.read(cx).focus_handle(cx);
+        let browser_name_focus = browser_name.read(cx).focus_handle(cx);
         let subscriptions = vec![
             cx.observe_global::<keybindings::ActiveShiftLayer>(|this, cx| {
                 this.shift_layer = keybindings::shift_layer(cx);
@@ -332,6 +343,9 @@ impl SettingsWindowView {
             cx.on_blur(&new_tab_focus, window, |this, _, _| {
                 this.save_new_tab_edit()
             }),
+            cx.on_blur(&browser_name_focus, window, |this, _, cx| {
+                this.save_browser_name(cx)
+            }),
             cx.on_release(|this, cx| {
                 this.host.settings_pane_shown(None);
                 this.save_edits(cx);
@@ -341,6 +355,7 @@ impl SettingsWindowView {
             cx.subscribe_in(&shortcut_search, window, Self::on_shortcut_search),
             cx.subscribe_in(&profile_name, window, Self::on_profile_name),
             cx.subscribe_in(&sheet_amount, window, Self::on_sheet_amount),
+            cx.subscribe_in(&browser_name, window, Self::on_browser_name),
             cx.subscribe_in(&new_tab_url, window, Self::on_new_tab_url),
             cx.subscribe_in(&rename_input, window, Self::on_rename_input),
             cx.subscribe_in(&container_name, window, Self::on_container_name),
@@ -456,6 +471,7 @@ impl SettingsWindowView {
             container_name,
             container_sheet: None,
             people,
+            browser_name,
             new_tab_url,
             new_tab_typed: String::new(),
             new_tab_saved: None,
@@ -905,6 +921,8 @@ impl SettingsWindowView {
         self.profile_name
             .update(cx, |input, cx| input.set_style(style, cx));
         self.sheet_amount
+            .update(cx, |input, cx| input.set_style(style, cx));
+        self.browser_name
             .update(cx, |input, cx| input.set_style(style, cx));
         self.new_tab_url
             .update(cx, |input, cx| input.set_style(style, cx));
@@ -1413,6 +1431,42 @@ impl SettingsWindowView {
                 window.focus(&self.focus, cx);
             }
             _ => {}
+        }
+    }
+
+    fn on_browser_name(
+        &mut self,
+        _: &Entity<TextInput>,
+        event: &InputEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        match event {
+            InputEvent::Submit(_) => {
+                self.save_browser_name(cx);
+                window.focus(&self.focus, cx);
+            }
+            InputEvent::Cancel => {
+                let saved = self.state.settings.browser_name.clone();
+                self.browser_name
+                    .update(cx, |input, cx| input.set_text(saved, false, cx));
+                window.focus(&self.focus, cx);
+            }
+            _ => {}
+        }
+    }
+
+    fn save_browser_name(&mut self, cx: &App) {
+        let value = self.browser_name.read(cx).text().trim().to_owned();
+        let value = if value.is_empty() {
+            "JELLO".to_owned()
+        } else {
+            value.chars().take(40).collect()
+        };
+        if value != self.state.settings.browser_name {
+            self.host.dispatch(crate::settings::panes::update_settings(
+                ardia_state::settings::SettingsPatch::new().set("browserName", value),
+            ));
         }
     }
 
@@ -1949,6 +2003,25 @@ impl SettingsWindowView {
                 }
             }
             "settings:renameSave" => self.rename_profile(window, cx),
+            "settings:appIcon:custom-pick" => {
+                let paths = cx.prompt_for_paths(gpui::PathPromptOptions {
+                    files: true,
+                    directories: false,
+                    multiple: false,
+                    prompt: Some("Choose Image".into()),
+                });
+                let host = self.host.clone();
+                cx.spawn_in(window, async move |view, cx| {
+                    let Some(path) =
+                        crate::file_prompt::chosen_path(paths, "custom app icon").await
+                    else {
+                        return;
+                    };
+                    host.set_custom_app_icon(path.to_string_lossy().into_owned());
+                    let _ = view.update(cx, |_, cx| cx.notify());
+                })
+                .detach();
+            }
             other if other.starts_with("settings:appIcon:") => {
                 self.host
                     .set_app_icon(other["settings:appIcon:".len()..].to_owned());

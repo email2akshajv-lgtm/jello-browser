@@ -10,7 +10,8 @@ use objc2::{AnyThread, class, define_class, msg_send, sel};
 use objc2_foundation::{NSData, NSPoint, NSRect, NSSize, NSString};
 
 use super::{
-    CURRENT_STATE, DEFAULTS_KEY, PREVIEW_PIXELS, VARIANTS, load_current_index, unpack_current,
+    CURRENT_STATE, CUSTOM_ID, DEFAULTS_KEY, PREVIEW_PIXELS, VARIANTS, id_at, load_current_index,
+    unpack_current,
 };
 use crate::bundle_icon::WRITTEN_KEY;
 use crate::dock_default::{DefaultDock, DockDraws, LaunchIcon};
@@ -19,12 +20,12 @@ use bundle::{helper_writers, icns_decodes, stored_pairs, writer};
 
 pub fn current() -> &'static str {
     let (_, slot) = unpack_current(CURRENT_STATE.load(Ordering::Acquire));
-    let idx = if (slot as usize) < VARIANTS.len() {
+    let idx = if (slot as usize) <= VARIANTS.len() {
         slot as usize
     } else {
         load_current_index()
     };
-    VARIANTS[idx].id
+    id_at(idx)
 }
 
 pub fn saved_by(_deadline: std::time::Instant) -> ardia_state::settled::Settled {
@@ -98,7 +99,18 @@ fn image_from_png(bytes: &[u8]) -> Option<Retained<AnyObject>> {
     unsafe { msg_send![alloc, initWithData: &*data] }
 }
 
+pub fn custom_bytes() -> Option<Vec<u8>> {
+    None
+}
+
+pub fn store_custom_image(_path: &std::path::Path) -> bool {
+    false
+}
+
 fn image_of(id: &str) -> Option<Retained<AnyObject>> {
+    if id == CUSTOM_ID {
+        return custom_bytes().and_then(|bytes| image_from_png(&bytes));
+    }
     let bytes = VARIANTS
         .iter()
         .find(|variant| variant.id == id)

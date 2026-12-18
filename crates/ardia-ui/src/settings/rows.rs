@@ -124,6 +124,7 @@ pub enum Act {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Custom {
+    BrowserName,
     AppIcon,
     NewTabUrl,
     KeptSites,
@@ -553,7 +554,7 @@ const SLEEP_UNUSED: Options = &[
 const NEW_TAB_LINKS: Options = &[
     ("tab", "New tab"),
     ("peek", "Peek"),
-    ("littleArdia", "Little JELLO"),
+    ("littleJELLO", "Little JELLO"),
 ];
 const PEEK_BUTTONS: Options = &[
     ("top", "In the title bar"),
@@ -976,7 +977,7 @@ pub const ROWS: &[Row] = &[
     row("tabs.afterClosingTab", Tabs, "Switching tabs", "After closing a tab", Control::Custom(C::AfterClosing))
         .says("Go back to the previously active tab, or to the tab above or below (to the left or right across the top).")
         .keys("close tab closing closing tab closing a tab tab closing tab close after closing after close close behavior close behaviour cmd w next tab previous tab tab above tab to the left tab below tab to the right neighbour neighbor adjacent adjacent tab last used previously active focus select activate mru arc chrome firefox"),
-    row("tabs.openLinksInLittleArdia", Tabs, "Links", "Open links from other apps in Little JELLO", Control::Custom(C::LinksInLittleJELLO))
+    row("tabs.openLinksInLittleJELLO", Tabs, "Links", "Open links from other apps in Little JELLO", Control::Custom(C::LinksInLittleJELLO))
         .says("⌘O moves the page to JELLO. Closing the window discards it.")
         .keys("little ardia little arc arc little window small window mini window external links links from other apps open links discord slack mail messages"),
     row("tabs.appLinksFirst", Tabs, "Links", "Put external links first when they open as tabs", Toggle("appLinksFirst"))
@@ -986,10 +987,10 @@ pub const ROWS: &[Row] = &[
         .says("Links to a site you installed as an app open in that app.")
         .keys("installed app pwa web app open links target blank new tab external links site installed")
         .when(MAC_ONLY, ""),
-    row("tabs.littleArdiaOpensNewTabLinks", Tabs, "Links", "Keep new-tab links inside a Little JELLO window", Toggle("littleArdiaOpensNewTabLinks"))
+    row("tabs.littleJELLOOpensNewTabLinks", Tabs, "Links", "Keep new-tab links inside a Little JELLO window", Toggle("littleJELLOOpensNewTabLinks"))
         .says("New-tab links load in place. ⌘-click still opens behind.")
         .keys("target blank new tab links inside little ardia load right there behind command click"),
-    row("tabs.littleArdiaShortcutFromAnyApp", Tabs, "Links", "Shortcut opens Little JELLO from other apps", Toggle("littleArdiaShortcutFromAnyApp"))
+    row("tabs.littleJELLOShortcutFromAnyApp", Tabs, "Links", "Shortcut opens Little JELLO from other apps", Toggle("littleJELLOShortcutFromAnyApp"))
         .says("Its shortcut works while another app is in front.")
         .keys("global shortcut global hotkey hotkey shortcut any app other apps system wide option command n new little ardia window in front")
         .when(When::GlobalShortcut, ""),
@@ -1042,6 +1043,9 @@ pub const ROWS: &[Row] = &[
         .says("How the selected pinned tile looks.")
         .keys("ring outline outlined border fill filled top apps pinned tile pinned tab selected tile active tile white ring classic")
         .when(When::Outlines, "Turn on Outlines around tiles and fields to use this"),
+    row("appearance.browserName", Appearance, "Look", "Browser name", Control::Custom(C::BrowserName))
+        .says("Shown in Settings and About.")
+        .keys("browser name rename title jello"),
     row("appearance.appIcon", Appearance, "Look", "App Icon", Control::Custom(C::AppIcon))
         .says(APP_ICON_PLACES)
         .keys("dock icon taskbar icon window icon logo")
@@ -1611,7 +1615,7 @@ mod tests {
         );
         assert!(match_ranges("Frame", "zz").is_empty());
         let (note, ranges) =
-            keyword_note(row("tabs.littleArdiaShortcutFromAnyApp"), "new little").expect("a note");
+            keyword_note(row("tabs.littleJELLOShortcutFromAnyApp"), "new little").expect("a note");
         assert_eq!(note, "Also called \u{201c}new little ardia window\u{201d}");
         assert_eq!(
             ranges.iter().map(|r| &note[r.clone()]).collect::<Vec<_>>(),
@@ -1923,7 +1927,7 @@ mod tests {
         for id in [
             "general.defaultBrowser",
             "general.openAtLogin",
-            "tabs.littleArdiaShortcutFromAnyApp",
+            "tabs.littleJELLOShortcutFromAnyApp",
             "tabs.tabReorderHaptics",
             "automations.calendarAccess",
             "automations.meetingAlert",
