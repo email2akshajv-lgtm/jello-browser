@@ -7,8 +7,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$setup = Join-Path $Installer "Ardia-Setup-$Cpu.exe"
-if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "'$Installer' has no Ardia-Setup-$Cpu.exe" }
+$setup = Join-Path $Installer "JELLO-Browser-Setup-$Cpu.exe"
+if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "'$Installer' has no JELLO-Browser-Setup-$Cpu.exe" }
 if (-not (Test-Path -LiteralPath $Identity -PathType Leaf)) { throw "no build identity at '$Identity'" }
 $stamped = Get-Content -LiteralPath $Identity -Raw | ConvertFrom-Json
 if (-not ($stamped.version -match '^[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$') -or -not ($stamped.build -gt 0)) { throw "'$Identity' names no version and build" }
