@@ -6,8 +6,8 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "gpui-layout.ps1")
 
 $entry = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{47A92F18-32B0-4548-A1EF-72C217FE1836}_is1"
-$folder = Join-Path $env:LOCALAPPDATA "Programs\Ardia"
-$shortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "Ardia.lnk"
+$folder = Join-Path $env:LOCALAPPDATA "Programs\JELLO Browser"
+$shortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "JELLO Browser.lnk"
 $appUserModelId = $GpuiLayout.AppUserModelId
 $progId = "HKCU:\Software\Classes\ArdiaHTM"
 $client = "HKCU:\Software\Clients\StartMenuInternet\Ardia"
@@ -96,7 +96,7 @@ try {
   if ($layoutProblems.Count) { throw "the GPUI install in $folder is wrong: $($layoutProblems -join '; ')" }
   if (-not (Test-Path -LiteralPath $shortcut -PathType Leaf)) { throw "no Start Menu shortcut at $shortcut" }
   $installed = Get-ItemProperty -LiteralPath $entry
-  if ($installed.DisplayName -ne "Ardia") { throw "the uninstall entry is named '$($installed.DisplayName)'" }
+  if ($installed.DisplayName -ne "JELLO Browser") { throw "the uninstall entry is named '$($installed.DisplayName)'" }
   $displayIcon = ($installed.DisplayIcon -split ",")[0].Trim('"')
   if (-not $displayIcon -or -not (Test-Path -LiteralPath $displayIcon -PathType Leaf)) { throw "the uninstall entry's icon '$($installed.DisplayIcon)' is not a file" }
   $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
