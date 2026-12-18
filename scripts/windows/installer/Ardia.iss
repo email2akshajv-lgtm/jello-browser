@@ -50,7 +50,8 @@ Source: "{#RetiredList}"; DestName: "retired-shell.txt"; Flags: dontcopy
 #ifdef KeptList
 Source: "{#KeptList}"; DestName: "kept-files.txt"; Flags: dontcopy
 #endif
-Source: "{#Source}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{#Source}\*"; DestDir: "{app}"; Excludes: "locales\*.pak,*.pdb"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{#Source}\locales\en-US.pak"; DestDir: "{app}\locales"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#Icon}"; DestDir: "{app}"; DestName: "Ardia.ico"; Flags: ignoreversion
 #ifdef ShellManifest
 Source: "{#ShellManifest}"; DestDir: "{app}"; DestName: "ardia-{#Shell}-files.txt"; Flags: ignoreversion
