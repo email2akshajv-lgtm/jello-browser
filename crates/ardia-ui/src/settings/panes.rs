@@ -548,8 +548,8 @@ pub fn description(view: &SettingsWindowView, row: &Row) -> Option<SharedString>
         {
             Some("Genius opens new tabs next to the current one until you choose here.".to_owned())
         }
-        "tabs.openLinksInLittleJELLO" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
-        "tabs.openLinksInLittleJELLO" => Some(if settings.open_links_in_little_ardia {
+        "tabs.openLinksInLittleArdia" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
+        "tabs.openLinksInLittleArdia" => Some(if settings.open_links_in_little_ardia {
             "A link from Discord, Slack or Mail opens in Little JELLO, a small window of its own. ⌘O moves it into JELLO; closing it throws it away.".to_owned()
         } else {
             "A link from Discord, Slack or Mail opens as a new tab in the JELLO window you used last.".to_owned()
@@ -2895,7 +2895,7 @@ fn custom_control(view: &SettingsWindowView, row: &'static Row, which: Custom) -
                 ))))
                 .into_any_element()
         }
-        Custom::LinksInLittleJELLO => setting_toggle(view, "openLinksInLittleJELLO"),
+        Custom::LinksInLittleJELLO => setting_toggle(view, "openLinksInLittleArdia"),
         Custom::PeekOtherSites => {
             let current = if settings.peek_links_to_other_sites {
                 "peek"

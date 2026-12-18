@@ -192,7 +192,7 @@ impl OnboardingWindowView {
             ),
             QuestionId::Style => (flow::patch(&[("interfaceStyle", json!(value))]), true),
             QuestionId::Links => (
-                flow::patch(&[("openLinksInLittleJELLO", json!(value == "true"))]),
+                flow::patch(&[("openLinksInLittleArdia", json!(value == "true"))]),
                 false,
             ),
             QuestionId::Engine => (flow::patch(&[("searchEngine", json!(value))]), false),
@@ -644,7 +644,7 @@ impl OnboardingWindowView {
             QuestionId::Pins => self.pins_section(cx),
             QuestionId::Default => self.default_section(cx),
             QuestionId::Links => {
-                let current = value_text(&flow.resolve("openLinksInLittleJELLO", fcx));
+                let current = value_text(&flow.resolve("openLinksInLittleArdia", fcx));
                 let body = vec![self.radios(id, "links", &copy::LINK_CHOICES, &current, fcx, cx)];
                 section_layout("Where do links from other apps open?", None, body, &ink)
             }
@@ -1383,9 +1383,9 @@ impl OnboardingWindowView {
             }
             QuestionId::Default => (Map::new(), self.apply_system()),
             QuestionId::Links => {
-                let little = flow.resolve_bool("openLinksInLittleJELLO", &fcx);
+                let little = flow.resolve_bool("openLinksInLittleArdia", &fcx);
                 (
-                    flow::pick(flow, &["openLinksInLittleJELLO"], &fcx),
+                    flow::pick(flow, &["openLinksInLittleArdia"], &fcx),
                     vec![
                         if little {
                             "Links from other apps open in Little JELLO"

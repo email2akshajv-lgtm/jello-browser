@@ -148,7 +148,7 @@ const SEARCH_QUESTIONS: &[Question] = &[ask(QuestionId::Engine, &["searchEngine"
 const PINS_QUESTIONS: &[Question] = &[quick(QuestionId::Pins, &[])];
 const HOME_QUESTIONS: &[Question] = &[
     quick(QuestionId::Default, &[]),
-    ask(QuestionId::Links, &["openLinksInLittleJELLO"]),
+    ask(QuestionId::Links, &["openLinksInLittleArdia"]),
 ];
 const PLUGINS_QUESTIONS: &[Question] = &[quick(QuestionId::Plugins, &[])];
 const OUTRO_QUESTIONS: &[Question] = &[quick(QuestionId::Outro, &[])];
@@ -270,7 +270,7 @@ impl Source {
                 "hideToolbarWhileScrolling": true,
                 "bookmarksBar": "never",
                 "searchEngine": "google",
-                "openLinksInLittleJELLO": true,
+                "openLinksInLittleArdia": true,
                 "peekLinksToOtherSites": true,
                 "newTabLinksOpenIn": "peek",
                 "tabSwitcherOrder": "recent",
@@ -295,7 +295,7 @@ impl Source {
                 "hideToolbarWhileScrolling": true,
                 "bookmarksBar": "never",
                 "searchEngine": "google",
-                "openLinksInLittleJELLO": true,
+                "openLinksInLittleArdia": true,
                 "peekLinksToOtherSites": true,
                 "newTabLinksOpenIn": "peek",
                 "tabSwitcherOrder": "recent",
@@ -320,7 +320,7 @@ impl Source {
                 "hideToolbarWhileScrolling": false,
                 "bookmarksBar": "never",
                 "searchEngine": "google",
-                "openLinksInLittleJELLO": false,
+                "openLinksInLittleArdia": false,
                 "peekLinksToOtherSites": true,
                 "newTabLinksOpenIn": "peek",
                 "tabSwitcherOrder": "inOrder",
@@ -391,7 +391,7 @@ fn classic_tabs() -> Map<String, Value> {
         "hideToolbarWhileScrolling": false,
         "bookmarksBar": "newTab",
         "searchEngine": "google",
-        "openLinksInLittleJELLO": false,
+        "openLinksInLittleArdia": false,
         "peekLinksToOtherSites": false,
         "newTabLinksOpenIn": "tab",
         "tabSwitcherOrder": "inOrder",

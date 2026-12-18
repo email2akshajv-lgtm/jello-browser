@@ -8,7 +8,11 @@ pub const SIGNATURE_BYTES: usize = 64;
 pub const PUBLIC_KEY_BYTES: usize = 32;
 pub const SHA256_BYTES: usize = 32;
 pub const MAX_PACKAGE_BYTES: u64 = 512 * 1024 * 1024;
-pub const LINUX_UPDATE_PUBLIC_KEY: [u8; PUBLIC_KEY_BYTES] = [150, 215, 187, 141, 18, 129, 129, 6, 254, 209, 58, 109, 189, 80, 5, 200, 239, 107, 113, 83, 150, 96, 47, 190, 230, 103, 236, 167, 73, 55, 17, 10];
+pub const LINUX_UPDATE_PUBLIC_KEY: [u8; PUBLIC_KEY_BYTES] = [
+    0x96, 0xd7, 0xbb, 0x8d, 0x12, 0x81, 0x81, 0x06, 0xfe, 0xd1, 0x3a, 0x6d, 0xbd, 0x50, 0x05,
+    0xc8, 0xef, 0x6b, 0x71, 0x53, 0x96, 0x60, 0x2f, 0xbe, 0xe6, 0x67, 0xec, 0xa7, 0x49, 0x37,
+    0x11, 0x0a,
+];
 
 const VERSION_PREFIX: &str = "version ";
 const MAX_SIZE_DIGITS: usize = 10;

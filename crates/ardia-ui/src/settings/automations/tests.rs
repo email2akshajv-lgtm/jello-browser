@@ -373,7 +373,7 @@ fn testing_a_link_follows_active_hooks_without_running_them() {
         serde_json::json!([
             {"name": "Waiting", "on": "link.opening", "route": {"open": "window"}},
             {"name": "Named", "on": "link.opening", "match": "*://named.test/*", "route": {"profile": profile.to_uppercase(), "open": "window"}},
-            {"name": "Slack only", "on": "link.opening", "match": "*://slack.test/*", "from": ["slack"], "route": {"open": "littleJELLO"}},
+            {"name": "Slack only", "on": "link.opening", "match": "*://slack.test/*", "from": ["slack"], "route": {"open": "littleArdia"}},
             {"name": "Gone", "on": "link.opening", "match": "*://gone.test/*", "route": {"profile": "No such profile"}},
             {"name": "After gone", "on": "link.opening", "match": "*://gone.test/*", "drop": true},
             {"name": "Ads", "on": "link.opening", "match": "*://ads.test/*", "drop": true},
