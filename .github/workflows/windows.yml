@@ -414,7 +414,7 @@ jobs:
         shell: powershell
         run: |
           $paths = @($env:GITHUB_WORKSPACE, $env:RUNNER_TEMP, (Join-Path $env:LOCALAPPDATA "Programs\Ardia"), (Join-Path $env:USERPROFILE ".cache")) | Where-Object { $_ -and [System.IO.Path]::IsPathRooted($_) } | Select-Object -Unique
-          $processes = @("git.exe", "tar.exe", "zstd.exe", "ISCC.exe", "node.exe", "pwsh.exe", "gh.exe", "Ardia.exe", "Ardia-Setup-x64.exe", "unins000.exe")
+          $processes = @("git.exe", "tar.exe", "zstd.exe", "ISCC.exe", "node.exe", "pwsh.exe", "gh.exe", "Ardia.exe", "JELLO-Browser-Setup-x64.exe", "unins000.exe")
           try {
             Add-MpPreference -ExclusionPath $paths -ExclusionProcess $processes -ErrorAction Stop
             Write-Host "Defender skips $($paths -join ', ') and $($processes.Count) tools"
@@ -618,7 +618,7 @@ jobs:
         id: installer-check
         if: ${{ !cancelled() && steps.installer.outcome == 'success' && env.FULL == 'true' }}
         shell: pwsh
-        run: scripts/windows/installer-check.ps1 -Setup "${{ runner.temp }}/installer-gpui/Ardia-Setup-$env:SLUG.exe"
+        run: scripts/windows/installer-check.ps1 -Setup "${{ runner.temp }}/installer-gpui/JELLO-Browser-Setup-$env:SLUG.exe"
       - name: Name release files
         id: release-files
         if: ${{ success() && steps.installer-check.outcome == 'success' }}
@@ -637,7 +637,7 @@ jobs:
       - if: ${{ success() && steps.installer-check.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Ardia-Setup-${{ env.SLUG }}
+          name: JELLO-Browser-Setup-${{ env.SLUG }}
           path: ${{ runner.temp }}/installer-gpui
           if-no-files-found: ignore
           compression-level: 0
@@ -1036,7 +1036,7 @@ jobs:
         shell: powershell
         run: |
           $paths = @($env:GITHUB_WORKSPACE, $env:RUNNER_TEMP, (Join-Path $env:LOCALAPPDATA "Programs\Ardia"), (Join-Path $env:USERPROFILE ".cache")) | Where-Object { $_ -and [System.IO.Path]::IsPathRooted($_) } | Select-Object -Unique
-          $processes = @("git.exe", "tar.exe", "zstd.exe", "ISCC.exe", "node.exe", "pwsh.exe", "gh.exe", "Ardia.exe", "Ardia-Setup-arm64.exe", "unins000.exe")
+          $processes = @("git.exe", "tar.exe", "zstd.exe", "ISCC.exe", "node.exe", "pwsh.exe", "gh.exe", "Ardia.exe", "JELLO-Browser-Setup-arm64.exe", "unins000.exe")
           try {
             Add-MpPreference -ExclusionPath $paths -ExclusionProcess $processes -ErrorAction Stop
             Write-Host "Defender skips $($paths -join ', ') and $($processes.Count) tools"
@@ -1184,7 +1184,7 @@ jobs:
         id: installer-check
         if: ${{ !cancelled() && steps.installer.outcome == 'success' && env.FULL == 'true' }}
         shell: pwsh
-        run: scripts/windows/installer-check.ps1 -Setup "${{ runner.temp }}/installer-gpui/Ardia-Setup-$env:SLUG.exe"
+        run: scripts/windows/installer-check.ps1 -Setup "${{ runner.temp }}/installer-gpui/JELLO-Browser-Setup-$env:SLUG.exe"
       - name: Name release files
         id: release-files
         if: ${{ success() && steps.installer-check.outcome == 'success' }}
@@ -1203,7 +1203,7 @@ jobs:
       - if: ${{ success() && steps.installer-check.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Ardia-Setup-arm64
+          name: JELLO-Browser-Setup-arm64
           path: ${{ runner.temp }}/installer-gpui
           if-no-files-found: ignore
           compression-level: 0
