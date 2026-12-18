@@ -192,7 +192,7 @@ impl OnboardingWindowView {
             ),
             QuestionId::Style => (flow::patch(&[("interfaceStyle", json!(value))]), true),
             QuestionId::Links => (
-                flow::patch(&[("openLinksInLittleArdia", json!(value == "true"))]),
+                flow::patch(&[("openLinksInLittleJELLO", json!(value == "true"))]),
                 false,
             ),
             QuestionId::Engine => (flow::patch(&[("searchEngine", json!(value))]), false),
@@ -459,7 +459,7 @@ impl OnboardingWindowView {
             QuestionId::Quit => {
                 let current = value_text(&flow.resolve("restoreSession", fcx));
                 let body = vec![self.radios(id, "quit", &copy::QUIT_CHOICES, &current, fcx, cx)];
-                section_layout("When Ardia reopens", None, body, &ink)
+                section_layout("When JELLO reopens", None, body, &ink)
             }
             QuestionId::Windows => {
                 let current = value_text(&flow.resolve("shareTabsAcrossWindows", fcx));
@@ -644,7 +644,7 @@ impl OnboardingWindowView {
             QuestionId::Pins => self.pins_section(cx),
             QuestionId::Default => self.default_section(cx),
             QuestionId::Links => {
-                let current = value_text(&flow.resolve("openLinksInLittleArdia", fcx));
+                let current = value_text(&flow.resolve("openLinksInLittleJELLO", fcx));
                 let body = vec![self.radios(id, "links", &copy::LINK_CHOICES, &current, fcx, cx)];
                 section_layout("Where do links from other apps open?", None, body, &ink)
             }
@@ -1007,9 +1007,9 @@ impl OnboardingWindowView {
             "onboarding-default",
             Some(parts::card_symbol("globe", &ink)),
             if system.is_default {
-                "Ardia is your default browser"
+                "JELLO is your default browser"
             } else {
-                "Set Ardia as default browser"
+                "Set JELLO as default browser"
             },
             default_on,
             system.is_default,
@@ -1024,7 +1024,7 @@ impl OnboardingWindowView {
             body.push(parts::option_check(
                 "onboarding-trial",
                 Some(parts::card_symbol("calendar", &ink)),
-                "Try Ardia as default for seven days",
+                "Try JELLO as default for seven days",
                 trial,
                 false,
                 &ink,
@@ -1039,7 +1039,7 @@ impl OnboardingWindowView {
             body.push(parts::option_check(
                 "onboarding-dock",
                 Some(parts::card_symbol("dock.rectangle", &ink)),
-                "Add Ardia to Dock",
+                "Add JELLO to Dock",
                 dock,
                 false,
                 &ink,
@@ -1053,7 +1053,7 @@ impl OnboardingWindowView {
         body.push(parts::option_check(
             "onboarding-login",
             Some(parts::card_symbol("power", &ink)),
-            "Open Ardia at login",
+            "Open JELLO at login",
             login,
             false,
             &ink,
@@ -1067,7 +1067,7 @@ impl OnboardingWindowView {
                 .children(body)
                 .into_any_element(),
         ];
-        section_layout("Make Ardia your default?", None, body, &ink)
+        section_layout("Make JELLO your default?", None, body, &ink)
     }
 
     pub(crate) fn outro_shortcuts(&self) -> Vec<(String, &'static str)> {
@@ -1305,7 +1305,7 @@ impl OnboardingWindowView {
                     if restore {
                         Vec::new()
                     } else {
-                        vec!["Ardia starts fresh each launch".to_owned()]
+                        vec!["JELLO starts fresh each launch".to_owned()]
                     },
                 )
             }
@@ -1383,12 +1383,12 @@ impl OnboardingWindowView {
             }
             QuestionId::Default => (Map::new(), self.apply_system()),
             QuestionId::Links => {
-                let little = flow.resolve_bool("openLinksInLittleArdia", &fcx);
+                let little = flow.resolve_bool("openLinksInLittleJELLO", &fcx);
                 (
-                    flow::pick(flow, &["openLinksInLittleArdia"], &fcx),
+                    flow::pick(flow, &["openLinksInLittleJELLO"], &fcx),
                     vec![
                         if little {
-                            "Links from other apps open in Little Ardia"
+                            "Links from other apps open in Little JELLO"
                         } else {
                             "Links from other apps open in a tab"
                         }

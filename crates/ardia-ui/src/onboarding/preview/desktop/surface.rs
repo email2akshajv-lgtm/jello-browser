@@ -116,7 +116,7 @@ impl OnboardingWindowView {
         } else if frame.open < 0.5 {
             "Finder"
         } else {
-            "Ardia"
+            "JELLO"
         };
         let layer = || {
             div()
@@ -234,7 +234,7 @@ mod tests {
         let mut desktop = Desktop::default();
         let now = Instant::now();
         let choices = Choices {
-            links: Destination::Ardia,
+            links: Destination::JELLO,
             dock: true,
             login: false,
         };

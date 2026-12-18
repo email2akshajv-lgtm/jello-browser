@@ -548,11 +548,11 @@ pub fn description(view: &SettingsWindowView, row: &Row) -> Option<SharedString>
         {
             Some("Genius opens new tabs next to the current one until you choose here.".to_owned())
         }
-        "tabs.openLinksInLittleArdia" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
-        "tabs.openLinksInLittleArdia" => Some(if settings.open_links_in_little_ardia {
-            "A link from Discord, Slack or Mail opens in Little Ardia, a small window of its own. ⌘O moves it into Ardia; closing it throws it away.".to_owned()
+        "tabs.openLinksInLittleJELLO" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
+        "tabs.openLinksInLittleJELLO" => Some(if settings.open_links_in_little_ardia {
+            "A link from Discord, Slack or Mail opens in Little JELLO, a small window of its own. ⌘O moves it into JELLO; closing it throws it away.".to_owned()
         } else {
-            "A link from Discord, Slack or Mail opens as a new tab in the Ardia window you used last.".to_owned()
+            "A link from Discord, Slack or Mail opens as a new tab in the JELLO window you used last.".to_owned()
         }),
         "tabs.autoHideTabs" => {
             if let Some(warning) = auto_hide_conflicts(view) {
@@ -1947,7 +1947,7 @@ fn build_menu_paths() -> MenuLayout {
         path.pop();
     }
     let bar = dia_menu_bar(&MenuContext {
-        app_name: "Ardia".to_owned(),
+        app_name: "JELLO".to_owned(),
         ..MenuContext::default()
     });
     let mut out = HashMap::new();
@@ -2888,14 +2888,14 @@ fn custom_control(view: &SettingsWindowView, row: &'static Row, which: Custom) -
                 })]
             })
         }
-        Custom::LinksInLittleArdia if view.state.air_traffic.fallback.is_some() => {
+        Custom::LinksInLittleJELLO if view.state.air_traffic.fallback.is_some() => {
             PushButton::new("link-routing", "Link routing…", &view.look.p)
                 .on_click(view.emit.click(Msg::Command(SharedString::new_static(
                     "settings:reveal:automations.linkFallback",
                 ))))
                 .into_any_element()
         }
-        Custom::LinksInLittleArdia => setting_toggle(view, "openLinksInLittleArdia"),
+        Custom::LinksInLittleJELLO => setting_toggle(view, "openLinksInLittleJELLO"),
         Custom::PeekOtherSites => {
             let current = if settings.peek_links_to_other_sites {
                 "peek"
@@ -4289,7 +4289,7 @@ mod tests {
     #[test]
     fn shortcut_labels_keep_names_acronyms_and_profile_spelling() {
         for (title, expected) in [
-            ("New Little Ardia Window", "New Little Ardia window"),
+            ("New Little JELLO Window", "New Little JELLO window"),
             ("Back to Pinned URL", "Back to pinned URL"),
             ("Open Page in WebKit", "Open page in WebKit"),
             (

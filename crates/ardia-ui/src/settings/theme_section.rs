@@ -283,7 +283,7 @@ fn appearance_row(
             .label("Appearance")
             .option("Light", Some(Icon::Sun))
             .option("Dark", Some(Icon::Moon))
-            .option("Match Ardia", Some(Icon::HalfCircle))
+            .option("Match JELLO", Some(Icon::HalfCircle))
             .on_select(move |picked, window, cx| {
                 if let Some(mode) = modes.get(picked) {
                     let next = ProfileTheme {

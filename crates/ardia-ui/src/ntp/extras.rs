@@ -619,7 +619,7 @@ fn postcard(
             .child(
                 crate::primitives::controls::PushButton::surface(
                     "ntp-postcard-card",
-                    "What's new in Ardia",
+                    "What's new in JELLO",
                     move |_, window, cx| open(window, cx),
                 )
                 .w(px(card.w))

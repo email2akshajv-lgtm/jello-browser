@@ -7,7 +7,7 @@ use crate::settings::panes::{menu_position, profile_shortcut_rows};
 const EXPANDED: [Command; 2] = [Command::TabSwitcher, Command::SelectTab];
 
 const LISTED_BESIDE: [(Command, Command); 1] =
-    [(Command::SearchWithLittleArdia, Command::NewLittleArdia)];
+    [(Command::SearchWithLittleJELLO, Command::NewLittleJELLO)];
 
 pub(crate) fn menu_anchor(id: &str) -> &str {
     LISTED_BESIDE

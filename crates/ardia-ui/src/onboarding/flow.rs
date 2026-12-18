@@ -148,7 +148,7 @@ const SEARCH_QUESTIONS: &[Question] = &[ask(QuestionId::Engine, &["searchEngine"
 const PINS_QUESTIONS: &[Question] = &[quick(QuestionId::Pins, &[])];
 const HOME_QUESTIONS: &[Question] = &[
     quick(QuestionId::Default, &[]),
-    ask(QuestionId::Links, &["openLinksInLittleArdia"]),
+    ask(QuestionId::Links, &["openLinksInLittleJELLO"]),
 ];
 const PLUGINS_QUESTIONS: &[Question] = &[quick(QuestionId::Plugins, &[])];
 const OUTRO_QUESTIONS: &[Question] = &[quick(QuestionId::Outro, &[])];
@@ -238,7 +238,7 @@ impl Source {
             Source::Chromium => "Chromium",
             Source::Vivaldi => "Vivaldi",
             Source::Opera => "Opera",
-            Source::Fresh => "Ardia",
+            Source::Fresh => "JELLO",
         }
     }
 
@@ -270,7 +270,7 @@ impl Source {
                 "hideToolbarWhileScrolling": true,
                 "bookmarksBar": "never",
                 "searchEngine": "google",
-                "openLinksInLittleArdia": true,
+                "openLinksInLittleJELLO": true,
                 "peekLinksToOtherSites": true,
                 "newTabLinksOpenIn": "peek",
                 "tabSwitcherOrder": "recent",
@@ -295,7 +295,7 @@ impl Source {
                 "hideToolbarWhileScrolling": true,
                 "bookmarksBar": "never",
                 "searchEngine": "google",
-                "openLinksInLittleArdia": true,
+                "openLinksInLittleJELLO": true,
                 "peekLinksToOtherSites": true,
                 "newTabLinksOpenIn": "peek",
                 "tabSwitcherOrder": "recent",
@@ -320,7 +320,7 @@ impl Source {
                 "hideToolbarWhileScrolling": false,
                 "bookmarksBar": "never",
                 "searchEngine": "google",
-                "openLinksInLittleArdia": false,
+                "openLinksInLittleJELLO": false,
                 "peekLinksToOtherSites": true,
                 "newTabLinksOpenIn": "peek",
                 "tabSwitcherOrder": "inOrder",
@@ -391,7 +391,7 @@ fn classic_tabs() -> Map<String, Value> {
         "hideToolbarWhileScrolling": false,
         "bookmarksBar": "newTab",
         "searchEngine": "google",
-        "openLinksInLittleArdia": false,
+        "openLinksInLittleJELLO": false,
         "peekLinksToOtherSites": false,
         "newTabLinksOpenIn": "tab",
         "tabSwitcherOrder": "inOrder",

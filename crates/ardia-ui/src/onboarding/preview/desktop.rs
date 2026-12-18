@@ -33,7 +33,7 @@ const OPEN: Duration = Duration::from_millis(220);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Destination {
-    Ardia,
+    JELLO,
     Trial,
     Current,
 }
@@ -110,21 +110,21 @@ impl Frame {
     fn caption(self) -> &'static str {
         if self.dock_caption {
             return if self.choices.dock {
-                "Ardia stays in the Dock after you quit."
+                "JELLO stays in the Dock after you quit."
             } else {
-                "Ardia appears in the Dock only while it’s running."
+                "JELLO appears in the Dock only while it’s running."
             };
         }
         match self.action {
             Action::Start => match self.choices.links {
-                Destination::Ardia => "Links from other apps open in Ardia.",
-                Destination::Trial => "Links open in Ardia during your seven-day trial.",
+                Destination::JELLO => "Links from other apps open in JELLO.",
+                Destination::Trial => "Links open in JELLO during your seven-day trial.",
                 Destination::Current => "Links from other apps open in your current browser.",
             },
-            Action::Launch => "Ardia opens from the Dock.",
+            Action::Launch => "JELLO opens from the Dock.",
             Action::Login if self.signing_in => "Signing in…",
-            Action::Login if self.choices.login => "Ardia opens automatically when you sign in.",
-            Action::Login => "When you sign in, Ardia stays closed.",
+            Action::Login if self.choices.login => "JELLO opens automatically when you sign in.",
+            Action::Login => "When you sign in, JELLO stays closed.",
         }
     }
 }
@@ -401,7 +401,7 @@ impl OnboardingWindowView {
         let extras = &self.flow.extras;
         let system = self.system;
         let links = if system.is_default || extras.set_default.unwrap_or(true) {
-            Destination::Ardia
+            Destination::JELLO
         } else if !self.flow.redo && extras.trial.unwrap_or(false) {
             Destination::Trial
         } else {
@@ -575,7 +575,7 @@ impl OnboardingWindowView {
                         .rounded(px(radius::card()))
                         .when(self.demo_interactive(frame), |el| {
                             self.demo_button(
-                                el.a11y_button("Preview opening Ardia from the Dock"),
+                                el.a11y_button("Preview opening JELLO from the Dock"),
                                 Action::Launch,
                                 radius::card(),
                                 window,
@@ -619,7 +619,7 @@ mod tests {
     use super::*;
 
     const CHOICES: Choices = Choices {
-        links: Destination::Ardia,
+        links: Destination::JELLO,
         dock: true,
         login: false,
     };
@@ -704,7 +704,7 @@ mod tests {
     fn changing_the_default_only_updates_the_destination_caption() {
         let mut desktop = Desktop::default();
         let now = Instant::now();
-        for links in [Destination::Ardia, Destination::Trial, Destination::Current] {
+        for links in [Destination::JELLO, Destination::Trial, Destination::Current] {
             let frame = desktop.update(true, Choices { links, ..CHOICES }, now, true);
             assert_eq!(frame.action, Action::Start);
             assert_eq!(

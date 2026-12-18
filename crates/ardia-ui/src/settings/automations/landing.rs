@@ -79,10 +79,10 @@ fn routed(
             .unwrap_or_default(),
     };
     let open = match open {
-        Some(OpenAs::LittleArdia) if !is_web_page_url(url) => OpenAs::Tab,
+        Some(OpenAs::LittleJELLO) if !is_web_page_url(url) => OpenAs::Tab,
         Some(open) => open,
         None if state.settings.open_links_in_little_ardia && is_web_page_url(url) => {
-            OpenAs::LittleArdia
+            OpenAs::LittleJELLO
         }
         None => OpenAs::Tab,
     };

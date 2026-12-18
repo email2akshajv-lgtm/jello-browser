@@ -449,10 +449,10 @@ pub fn password_manager_apps_note(
             "1Password, Bitwarden, KeePassXC and Proton Pass extensions connect to their desktop apps."
         }
         Platform::Mac if in_applications => {
-            "1Password, Bitwarden, KeePassXC and Proton Pass extensions connect to their Mac apps. For 1Password, add Ardia once: in the 1Password app, open Settings › Browser › Add Browser and choose Ardia."
+            "1Password, Bitwarden, KeePassXC and Proton Pass extensions connect to their Mac apps. For 1Password, add JELLO once: in the 1Password app, open Settings › Browser › Add Browser and choose JELLO."
         }
         Platform::Mac => {
-            "1Password, Bitwarden, KeePassXC and Proton Pass extensions connect to their Mac apps. For 1Password, move Ardia to your Applications folder and reopen it (1Password only connects to browsers there), then in the 1Password app open Settings › Browser › Add Browser and choose it."
+            "1Password, Bitwarden, KeePassXC and Proton Pass extensions connect to their Mac apps. For 1Password, move JELLO to your Applications folder and reopen it (1Password only connects to browsers there), then in the 1Password app open Settings › Browser › Add Browser and choose it."
         }
     }
 }
@@ -3015,8 +3015,8 @@ fn next_site_sheet() -> u64 {
     SITE_SHEETS.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1
 }
 
-pub const GRANT_FAILED: &str = "Ardia couldn't give the extension access to that site.";
-pub const REVOKE_FAILED: &str = "Ardia couldn't take that site away from the extension.";
+pub const GRANT_FAILED: &str = "JELLO couldn't give the extension access to that site.";
+pub const REVOKE_FAILED: &str = "JELLO couldn't take that site away from the extension.";
 
 pub fn site_change_reason(problem: &str, fallback: &str) -> String {
     let trimmed = problem.trim();
