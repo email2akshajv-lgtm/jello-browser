@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildManifest, DEFAULT_PUBLIC_KEY, parseArguments, rawPublicKey, writeUpdate } from "./sign-update.mjs";
 
 const SCRIPT = fileURLToPath(new URL("./sign-update.mjs", import.meta.url));
-const PRODUCTION_KEY = "OkSSoXgBmSUf34t2Ow31NrpiQ/+wRVXIf5K7Fpoa/yw=";
+const PRODUCTION_KEY = "lte7jRKBgQb+0TptvVAFyO9rcVOWYC++5mfsp0k3EQo=";
 const VERSION = "0.2.48-nightly.3";
 
 function scratch(t) {
