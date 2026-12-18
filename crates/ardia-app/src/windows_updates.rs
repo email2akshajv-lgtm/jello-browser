@@ -18,7 +18,7 @@ use sha2::{Digest, Sha256};
 use crate::desktop_update_worker::{SignedAsset, UpdateWorker, download_signed, prune_entries};
 use crate::net::{NetError, Transport};
 
-pub const RELEASE_FEED: &str = "https://github.com/ardia-browser/ardia/releases/latest/download/";
+pub const RELEASE_FEED: &str = "https://github.com/email2akshajv-lgtm/jello-browser/releases/latest/download/";
 pub const STABLE_FEED: &str = "windows-update-stable.feed";
 pub const NIGHTLY_FEED: &str = "windows-update-nightly.feed";
 pub const ENVELOPE_MAGIC: &[u8] = b"ardia-windows-update 1\n";
@@ -1178,7 +1178,7 @@ mod tests {
 
     fn test_feed() -> Feed {
         Feed {
-            base: "https://github.com/ardia-browser/ardia/releases/latest/download/".to_owned(),
+            base: "https://github.com/email2akshajv-lgtm/jello-browser/releases/latest/download/".to_owned(),
             published_under: WINDOWS_PUBLISHED_UNDER.to_owned(),
             key: signer().verifying_key().to_bytes(),
             follows_redirects: true,
@@ -1442,7 +1442,7 @@ mod tests {
         assert_eq!(
             asked,
             vec![
-                "https://github.com/ardia-browser/ardia/releases/latest/download/windows-update-nightly.feed"
+                "https://github.com/email2akshajv-lgtm/jello-browser/releases/latest/download/windows-update-nightly.feed"
                     .to_owned()
             ]
         );
@@ -1587,7 +1587,7 @@ mod tests {
         )));
         assert_eq!(
             Feed::release(None).url(UpdateChannel::Nightly),
-            "https://github.com/ardia-browser/ardia/releases/latest/download/windows-update-nightly.feed"
+            "https://github.com/email2akshajv-lgtm/jello-browser/releases/latest/download/windows-update-nightly.feed"
         );
         assert_eq!(
             Feed::release(Some("ftp://elsewhere/".to_owned())).base,

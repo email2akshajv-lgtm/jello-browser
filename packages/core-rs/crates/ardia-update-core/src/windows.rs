@@ -3,7 +3,7 @@ use ardia_crypto::Crypto;
 use crate::manifest::sha256_hex;
 use crate::{Channel, UpdateError, LINUX_UPDATE_PUBLIC_KEY, PUBLIC_KEY_BYTES, SHA256_BYTES, SIGNATURE_BYTES};
 
-pub const WINDOWS_PUBLISHED_UNDER: &str = "https://github.com/ardia-browser/ardia/releases/download/";
+pub const WINDOWS_PUBLISHED_UNDER: &str = "https://github.com/email2akshajv-lgtm/jello-browser/releases/download/";
 pub const MAX_WINDOWS_MANIFEST_BYTES: usize = 64 * 1024;
 pub const MAX_WINDOWS_INSTALLER_BYTES: u64 = 1 << 30;
 pub const MAX_WINDOWS_BUILD: u64 = (1u64 << 53) - 1;
