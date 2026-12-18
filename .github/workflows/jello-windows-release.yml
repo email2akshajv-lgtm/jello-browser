@@ -95,18 +95,20 @@ jobs:
           In this build:
           - RAM saver on Maximum by default, unused tabs sleep after 1 hour
             (new profiles; change it in Settings if you want).
-          - New JELLO app icons.
+          - JELLO app icons, plus a Custom option to use your own icon image.
+          - A browser-name setting in Settings, Appearance.
           - JELLO Browser name in the installer, shortcuts and app text.
-
-          Not in this build yet: adding your own custom app icon, and a
-          setting to change the browser name. Those are still to do.
           NOTES
+          cp "$windows/windows-update.feed" "$windows/windows-update-nightly.feed"
+          cp "$windows/windows-update.feed" "$windows/windows-update-stable.feed"
           assets=(
             "$windows/Ardia-$VERSION-windows-x64-setup.exe"
             "$windows/Ardia-$VERSION-windows-x64-setup.exe.sha256"
             "$windows/Ardia.build.json"
             "$windows/windows-update.json"
             "$windows/windows-update.feed"
+            "$windows/windows-update-nightly.feed"
+            "$windows/windows-update-stable.feed"
           )
           if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release upload "v$VERSION" --repo "$GITHUB_REPOSITORY" --clobber "${assets[@]}"
