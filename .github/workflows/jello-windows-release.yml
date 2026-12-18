@@ -1,0 +1,126 @@
+name: JELLO Windows Release
+
+# Windows-only release for the JELLO Browser fork. The upstream Release
+# workflow also builds and signs macOS, which this fork cannot do, so this
+# workflow reuses the Windows build (x64 + arm64), signs the Windows update
+# feed with the shared update key, and publishes the GitHub Release that
+# installed builds auto-update from.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version, as committed in version.env (0.2.52-nightly.6)
+        type: string
+        required: true
+        default: "0.2.52-nightly.6"
+
+concurrency:
+  group: jello-windows-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/windows.yml
+    with:
+      version: ${{ inputs.version }}
+
+  publish:
+    needs: [windows]
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/windows
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: windows-release-x64
+          path: ${{ runner.temp }}/windows
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: windows-release-arm64
+          path: ${{ runner.temp }}/windows
+      - name: Sign and verify the Windows update feed
+        env:
+          WINDOWS_UPDATE_ED_PRIVATE_KEY: ${{ secrets.LINUX_UPDATE_ED_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$WINDOWS_UPDATE_ED_PRIVATE_KEY" ]; then
+            echo "::error::no LINUX_UPDATE_ED_PRIVATE_KEY secret, so v$VERSION can't carry a signed Windows update feed"
+            exit 1
+          fi
+          key="$RUNNER_TEMP/windows-update-key.pem"
+          install -m 600 /dev/null "$key"
+          printf '%s\n' "$WINDOWS_UPDATE_ED_PRIVATE_KEY" > "$key"
+          windows="$RUNNER_TEMP/windows"
+          ls -la "$windows"
+          (cd "$windows" && sha256sum -c --quiet "Ardia-$VERSION-windows-x64-setup.exe.sha256" "Ardia-$VERSION-windows-arm64-setup.exe.sha256")
+          node scripts/windows/sign-update.mjs --release-dir "$windows" --version "$VERSION" --key "$key"
+          rm -f "$key"
+          cat "$windows/windows-update.json"
+          echo "- Windows update feed signed for v$VERSION" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          windows="$RUNNER_TEMP/windows"
+          notes="$RUNNER_TEMP/release-notes.md"
+          cat > "$notes" <<'NOTES'
+          JELLO Browser for Windows.
+
+          If JELLO Browser is already installed, it can update itself to this
+          release; your profile, settings and extensions stay as they are.
+          For a fresh install, download the x64 setup file below (arm64 is
+          for Windows on ARM PCs) and run it. The setup files keep their
+          Ardia- names because the built-in updater looks for those names.
+
+          In this build:
+          - RAM saver on Maximum by default, unused tabs sleep after 1 hour
+            (new profiles; change it in Settings if you want).
+          - New JELLO app icons.
+          - JELLO Browser name in the installer, shortcuts and app text.
+
+          Not in this build yet: adding your own custom app icon, and a
+          setting to change the browser name. Those are still to do.
+          NOTES
+          assets=(
+            "$windows/Ardia-$VERSION-windows-x64-setup.exe"
+            "$windows/Ardia-$VERSION-windows-x64-setup.exe.sha256"
+            "$windows/Ardia-$VERSION-windows-arm64-setup.exe"
+            "$windows/Ardia-$VERSION-windows-arm64-setup.exe.sha256"
+            "$windows/Ardia.build.json"
+            "$windows/windows-update.json"
+            "$windows/windows-update.feed"
+          )
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" --repo "$GITHUB_REPOSITORY" --clobber "${assets[@]}"
+            gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" \
+              --title "JELLO Browser $VERSION (Windows)" --notes-file "$notes" --latest
+          else
+            gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "JELLO Browser $VERSION (Windows)" --notes-file "$notes" --latest \
+              "${assets[@]}"
+          fi
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json url,tagName,assets \
+            --jq '"Release: \(.url)\nTag: \(.tagName)\nAssets: \([.assets[].name] | join(", "))"' \
+            >> "$GITHUB_STEP_SUMMARY"
