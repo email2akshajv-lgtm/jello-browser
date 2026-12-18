@@ -86,7 +86,7 @@ impl SleepUnusedTabsAfter {
         match self {
             SleepUnusedTabsAfter::Never => None,
             SleepUnusedTabsAfter::OneHour => Some(1),
-            SleepUnusedTabsAfter::OneHour => Some(4),
+            SleepUnusedTabsAfter::FourHours => Some(4),
             SleepUnusedTabsAfter::TwelveHours => Some(12),
             SleepUnusedTabsAfter::OneDay => Some(24),
         }
