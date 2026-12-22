@@ -61,7 +61,7 @@ pub static VARIANTS: [Variant; 14] = [
         id: "default",
         name: "Classic Jello",
         flat: false,
-        artwork: None,
+        artwork: art!("default"),
     },
     Variant {
         id: "midnight",
@@ -216,6 +216,13 @@ pub const TASKBAR_ICON_SIDES: [u32; 7] = [16, 20, 24, 32, 48, 64, 256];
 pub fn taskbar_ico(id: &str) -> Option<Vec<u8>> {
     use image::codecs::ico::{IcoEncoder, IcoFrame};
 
+    // Classic's artwork is its picker preview; on the taskbar the
+    // default choice still means the bundle icon, so no
+    // app-icon-default.ico is written for it.
+    if id == "default" {
+        return None;
+    }
+
     let custom;
     let artwork: &[u8] = if id == CUSTOM_ID {
         custom = platform::custom_bytes()?;
@@ -286,7 +293,7 @@ pub fn warm_previews() {
         .name("ardia-icon-previews".into())
         .spawn(move || {
             let _counting = carried.enter();
-            for variant in VARIANTS.iter().skip(1) {
+            for variant in VARIANTS.iter() {
                 let _ = preview(variant.id);
             }
         });

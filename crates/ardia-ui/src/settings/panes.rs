@@ -2536,7 +2536,7 @@ pub(crate) fn open_page_in_profile(profile: &ProfileId, url: String) -> Msg {
 
 pub const APP_ICON_SIZE: f32 = 56.0;
 pub const APP_ICON_CARD: f32 = 70.0;
-pub const APP_ICON_COLUMN: f32 = 72.0;
+pub const APP_ICON_COLUMN: f32 = 88.0;
 
 fn app_icon_picker(view: &SettingsWindowView, row: &'static Row) -> AnyElement {
     let p = view.look.p;
@@ -2598,16 +2598,21 @@ fn app_icon_picker(view: &SettingsWindowView, row: &'static Row) -> AnyElement {
             )
             .child(
                 div()
+                    .w_full()
                     .flex()
                     .items_center()
+                    .justify_center()
+                    .overflow_hidden()
                     .gap(px(space::XS))
                     .when(selected, |this| {
                         this.child(icon(Icon::CheckCircleFill, 12., p.form_accent))
                     })
                     .child(
                         div()
+                            .min_w_0()
                             .text_size(px(crate::primitives::tokens::type_size::small()))
                             .text_color(if selected { p.text } else { p.text_secondary })
+                            .text_center()
                             .truncate()
                             .child(choice.name.clone()),
                     ),
@@ -2646,8 +2651,11 @@ fn app_icon_picker(view: &SettingsWindowView, row: &'static Row) -> AnyElement {
         )
         .child(
             div()
+                .w_full()
+                .min_w_0()
                 .text_size(px(crate::primitives::tokens::type_size::small()))
                 .text_color(p.text_secondary)
+                .text_center()
                 .truncate()
                 .child("Custom…"),
         ),

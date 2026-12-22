@@ -273,6 +273,11 @@ pub fn store_custom_image(path: &std::path::Path) -> bool {
 }
 
 pub fn window_icon(id: &str) -> Option<Arc<image::RgbaImage>> {
+    // Classic keeps the bundle window icon; its artwork is only
+    // the picker preview (see taskbar_ico).
+    if id == "default" {
+        return None;
+    }
     let custom;
     let artwork: &[u8] = if id == super::CUSTOM_ID {
         custom = custom_bytes()?;

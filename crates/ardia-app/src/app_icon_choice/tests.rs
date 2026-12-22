@@ -6,7 +6,7 @@ fn variants_match_the_old_list_and_unknown_ids_fall_back() {
     assert_eq!(ids.len(), 14);
     assert_eq!(ids[0], "default");
     assert_eq!(VARIANTS.iter().filter(|variant| variant.flat).count(), 7);
-    assert!(VARIANTS.iter().skip(1).all(|variant| {
+    assert!(VARIANTS.iter().all(|variant| {
         variant
             .artwork
             .is_some_and(|art| art.starts_with(b"\x89PNG"))
@@ -31,7 +31,7 @@ fn tinted_clear_and_dev_builds_show_the_default_icon() {
 fn every_picked_icon_has_a_taskbar_icon_with_every_windows_size() {
     assert!(taskbar_ico("default").is_none());
     assert!(taskbar_ico("not-an-icon").is_none());
-    for variant in VARIANTS.iter().filter(|variant| variant.artwork.is_some()) {
+    for variant in VARIANTS.iter().filter(|variant| variant.id != "default") {
         let ico = taskbar_ico(variant.id).unwrap();
         assert_eq!(&ico[..4], &[0, 0, 1, 0], "{}", variant.id);
         let count = usize::from(u16::from_le_bytes([ico[4], ico[5]]));
@@ -147,5 +147,6 @@ fn every_preview_is_a_downscaled_rgba8_png() {
     let plum_img = preview("plum").expect("plum preview");
     let flat_img = preview("default-flat").expect("default-flat preview");
     assert_ne!(default_img.bytes, plum_img.bytes);
-    assert_ne!(default_img.bytes, flat_img.bytes);
+    // Classic and Classic Flat share the same JELLO artwork.
+    assert_eq!(default_img.bytes, flat_img.bytes);
 }
